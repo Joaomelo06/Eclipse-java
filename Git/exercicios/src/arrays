@@ -1,0 +1,55 @@
+package arrays;
+import java.util.Scanner;
+
+public class DesafioArray {
+
+	public static void main(String[] args) {
+		Scanner entrada = new Scanner(System.in);
+		
+		System.out.println("quantos alunos deseja cadastrar? ");
+		int quantidadeDeAlunos = entrada.nextInt();
+				
+		System.out.println("Quantas notas por aluno? ");
+		int quantidadeDeNotas = entrada.nextInt();
+		
+		
+		String[] nomes = new String[quantidadeDeAlunos];
+		double[][] notas = new double[quantidadeDeAlunos][quantidadeDeNotas];
+		
+		//cadastro dos nomes
+		for (int i = 0; i < quantidadeDeAlunos; i++) {
+			System.out.println("informe o nome do aluno " + (i + 1) + ":");
+			nomes[i] = entrada.next();
+		}
+
+		//cadastro das notas
+		for (int n = 0; n < quantidadeDeAlunos; n++) {
+			System.out.println("Informe as notas do aluno " + nomes[n]+ ": ");
+			for (int i = 0; i < quantidadeDeNotas; i++) {
+			System.out.println("Nota "+  (i+1) + ": ");
+			notas[n][i] = entrada.nextDouble();
+			
+			}
+		}
+		
+		//calculo da media
+		double total = 0;
+			for (int i = 0; i < quantidadeDeAlunos; i++) {
+				for (int j = 0; j < quantidadeDeNotas; j++) {
+					total += notas[i][j];
+					
+				}
+				
+				double media = total / quantidadeDeNotas;
+				
+				System.out.println("Aluno: " + nomes[i]);
+				System.out.println("media: " + media);
+				
+				if(media >= 7) {
+					System.out.println("situação: Aprovado\n");
+				} else {
+					System.out.println("situação: Reprovado\n");		
+			}	
+	entrada.close();
+	}
+	}}
